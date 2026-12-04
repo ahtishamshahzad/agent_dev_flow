@@ -2,6 +2,23 @@
 
 All notable changes to **this system** (not to any application built with it) are documented here. This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.10.0] — 2026-12-04
+
+Python joins the backend pack: FastAPI as a third, evaluated framework option with its own foundation skill.
+
+### Added
+
+- `skills/backend/fastapi-foundation` (backend, 183 skills) — the FastAPI service foundation: a flat `db`/`models`/`schemas`/`services`/`main` layout with a recorded trigger for the package-per-domain layout; thin routes over a framework-free service layer; SQLAlchemy 2.0 sessions as a per-request dependency; separate Pydantic v2 create/update/response schemas with strict input; domain errors mapped once to 404/409 with one `{"detail"}` shape; race-safe business rules (row lock for capacity, unique constraint behind duplicate checks); OpenAPI docs as the contract; and an M1–M8 acceptance checklist (architecture, CRUD, nested resources, business rules, validation, status codes, docs, code quality).
+- `references/backend/fastapi/` — the framework reference folder, with a worked event-registration example (all five modules, the scenario → service → route → status table, Gherkin scenarios, and a test plan) that was run against PostgreSQL before it was published.
+
+### Changed
+
+- `backend-stack-selection` settles the language first (Node/TypeScript or Python), then evaluates Express, NestJS, or FastAPI; Django is flagged when a Python project needs a full-stack framework. The backend pack index, skills index, and references index list the new skill and folder.
+
+### Totals
+
+- 183 skills · 13 agents · 13 hooks · 12 workflows · 34 templates · 19 prompts · 18 checklists.
+
 ## [1.9.0] — 2026-10-15
 
 A reusable client guide: one run turns a running product into a non-technical, screenshot-backed package.

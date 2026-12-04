@@ -1,18 +1,19 @@
 # `.ai/skills/backend/` — Backend Skill Pack (Index)
 
-Reusable, tool-neutral skills for planning and building backend APIs (Node/TypeScript: Express or NestJS). Discover them **through this index**, then load only the relevant ones (`../../system/SKILL_SELECTION_RULES.md`). **Do not load the whole pack** — most tasks need 1–3 skills.
+Reusable, tool-neutral skills for planning and building backend APIs (Node/TypeScript: Express or NestJS; Python: FastAPI). The framework-neutral skills (design, auth, jobs, security, testing) apply to all three. Discover them **through this index**, then load only the relevant ones (`../../system/SKILL_SELECTION_RULES.md`). **Do not load the whole pack** — most tasks need 1–3 skills.
 
-Backend skills evaluate requirements rather than apply universal defaults (Express vs NestJS is a decision, not a habit), enforce everything server-side (client checks are UX), keep authorization distinct from authentication *and* from abuse prevention, and never scaffold applications or install dependencies before the approval gates (`../../system/QUALITY_GATES.md`). They coordinate with the core skills (`../`) and the database pack (`../database/`).
+Backend skills evaluate requirements rather than apply universal defaults (Express vs NestJS vs FastAPI is a decision, not a habit), enforce everything server-side (client checks are UX), keep authorization distinct from authentication *and* from abuse prevention, and never scaffold applications or install dependencies before the approval gates (`../../system/QUALITY_GATES.md`). They coordinate with the core skills (`../`) and the database pack (`../database/`).
 
 ## Categories
 
 ### Foundation & Stack
 | Skill | Description |
 |-------|-------------|
-| [`backend-stack-selection`](backend-stack-selection/SKILL.md) | Express vs NestJS, evaluated on domains/team/async needs; **no universal default**. |
+| [`backend-stack-selection`](backend-stack-selection/SKILL.md) | Language first (Node/TypeScript or Python), then Express vs NestJS vs FastAPI on domains/team/async needs; **no universal default**. |
 | [`existing-backend-audit`](existing-backend-audit/SKILL.md) | Inventory an existing backend (structure, API, auth, data, jobs, risks) before changing it. |
 | [`express-foundation`](express-foundation/SKILL.md) | Express foundation: layering, middleware order, config, central error handler. |
 | [`nestjs-foundation`](nestjs-foundation/SKILL.md) | NestJS foundation: domain modules, DI, pipes/guards/interceptors/filters, config. |
+| [`fastapi-foundation`](fastapi-foundation/SKILL.md) | FastAPI foundation: db/models/schemas/services/main layout, thin routes, SQLAlchemy 2.0 sessions, Pydantic v2 create/update/response schemas, domain errors → status codes, OpenAPI docs. |
 
 ### API Design
 | Skill | Description |
@@ -81,7 +82,7 @@ Backend skills evaluate requirements rather than apply universal defaults (Expre
 
 | Situation | Load (only these) |
 |---|---|
-| New backend | `backend-stack-selection` → `express-foundation`/`nestjs-foundation` → `backend-api-architecture` (+ `../database/database-selection`) |
+| New backend | `backend-stack-selection` → `express-foundation`/`nestjs-foundation`/`fastapi-foundation` → `backend-api-architecture` (+ `../database/database-selection`) |
 | Existing backend | `existing-backend-audit` first, then the relevant feature skills |
 | Designing endpoints | `rest-api-design` or `graphql-api-design` + `api-contracts` + `backend-validation` + `backend-error-handling` |
 | Auth work | `backend-authentication` + `backend-authorization` (+ `role-permission-design` / `ownership-authorization` as the model demands) |
@@ -98,7 +99,7 @@ Backend skills evaluate requirements rather than apply universal defaults (Expre
 
 ## Dependency guidance (how backend skills relate)
 
-- **Stack is decided first** (`backend-stack-selection`) → one foundation skill; `backend-api-architecture` shapes both.
+- **Stack is decided first** (`backend-stack-selection`) → one foundation skill; `backend-api-architecture` shapes all three.
 - **API design** chains: `rest-api-design`/`graphql-api-design` → `api-contracts`; every endpoint passes `backend-validation` and maps errors via `backend-error-handling`.
 - **Access control layers**: `backend-authentication` (identity) → `backend-authorization` (umbrella) → `role-permission-design` (action classes) + `ownership-authorization` (resource scope). Negative tests land in `backend-integration-testing`.
 - **Abuse prevention** (`rate-limiting`, `captcha-abuse-prevention`) wraps public flows and is never an authorization substitute.
