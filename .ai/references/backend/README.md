@@ -24,8 +24,9 @@
 | [`deployment/`](deployment/README.md) | Runtime config, health checks, migrate-vs-deploy ordering, rollback sequence. |
 | [`express/`](express/README.md) | Express app/router composition, middleware order, error middleware. |
 | [`nestjs/`](nestjs/README.md) | NestJS modules/providers, guards vs interceptors vs pipes, DTO validation. |
+| [`fastapi/`](fastapi/README.md) | FastAPI module layout, session dependency, Pydantic schemas, error mapping; a worked event-registration example. |
 
-`express/` and `nestjs/` are **framework** folders: populate only the one that matches the approved framework (`../../skills/backend/backend-stack-selection`).
+`express/`, `nestjs/`, and `fastapi/` are **framework** folders: populate only the one that matches the approved framework (`../../skills/backend/backend-stack-selection`).
 
 ## Where a topic lives
 
